@@ -141,7 +141,7 @@
       <div class="header-icon">🛒</div>
       <div class="header-text">
         <h1>Privacy Policy</h1>
-        <div class="subtitle">AmazonSweep – Bulk Delete Amazon Wishlist &nbsp;·&nbsp; Last updated: May 29, 2026</div>
+        <div class="subtitle">AmazonSweep – Bulk Delete Amazon Wishlist &nbsp;·&nbsp; Last updated: December 13, 2026</div>
       </div>
     </div>
 
@@ -149,8 +149,14 @@
     <div class="section">
       <h2><span class="section-num">1</span> Data Collection</h2>
       <p>
-        The Extension does <strong>not</strong> collect, transmit, or store any personal data
-        on external servers. All processing occurs locally within your browser.
+        The Extension does <strong>not</strong> collect your wishlist contents, browsing history, or
+        any personal data, and uses no analytics, advertising, or tracking. Wishlist deletion runs
+        entirely inside your browser.
+      </p>
+      <p>
+        The only data that ever leaves your browser is your Pro license key and a random installation ID,
+        sent to our license server to check your Pro license (see section 4). If you do not buy Pro,
+        nothing is sent.
       </p>
     </div>
 
@@ -163,8 +169,9 @@
           interacting with the Amazon wishlist interface.
         </li>
         <li>
-          <strong>Local browser storage (<code>chrome.storage.local</code>)</strong> — to save
-          your deletion count and license key status on your device only.
+          <strong>Local browser storage (<code>chrome.storage.local</code>)</strong> — to save, on
+          your device only, your deletion count and (if you activate Pro) your license key, a random
+          installation ID, and the result of the last license check (whether Pro is active and when it was checked).
         </li>
       </ul>
     </div>
@@ -172,16 +179,35 @@
     <!-- 3 -->
     <div class="section">
       <h2><span class="section-num">3</span> Data Sharing</h2>
-      <p>We do not sell, trade, or share any data with third parties.</p>
+      <p>We do not sell, trade, or share any data with third parties. We use the following services only to sell and check Pro licenses:</p>
+      <ul>
+        <li>Stripe (Pro payments) — <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a></li>
+        <li>Cloudflare (hosting of the license server) — <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's Privacy Policy</a></li>
+      </ul>
     </div>
 
     <!-- 4 -->
     <div class="section">
-      <h2><span class="section-num">4</span> License Key</h2>
+      <h2><span class="section-num">4</span> Pro Purchases and License Key</h2>
       <p>
-        If you purchase the Pro version, your license key is validated via the
-        <a href="https://lemonsqueezy.com" target="_blank" rel="noopener">Lemon Squeezy API</a>
-        and stored locally on your device. No other data is transmitted during this process.
+        AmazonSweep Pro is a one-time purchase sold through
+        <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a> on a checkout page hosted by Stripe.
+        Stripe collects and processes your payment details and email address; we never see or store your card details.
+      </p>
+      <p>After checkout, our license server (hosted on Cloudflare Workers) issues your license key. It stores:</p>
+      <ul>
+        <li>Your license key, its status (active / inactive) and the product it belongs to.</li>
+        <li>The email address you used at checkout and the Stripe checkout session and customer IDs, so we can link
+          your key to your purchase (for example, to disable it if the purchase is refunded) and help you if you lose your key.</li>
+        <li>For each browser where you activate the key: a random installation ID, used to enforce the limit of 3 browsers per key.</li>
+      </ul>
+      <p>
+        When you activate Pro, and about once a day afterwards, the Extension sends your license key and installation ID
+        to the license server to check that the key is still valid. Your wishlist and Amazon data are never sent to it.
+        If you previously bought Pro through Lemon Squeezy, your existing license key is moved to the same server
+        automatically (during the transition period the server may confirm the key with Lemon Squeezy), so you do not
+        have to re-enter it. License records are kept while your license exists and for as long as needed for
+        accounting and tax obligations.
       </p>
     </div>
 
